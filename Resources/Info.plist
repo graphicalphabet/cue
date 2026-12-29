@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Cue</string>
+    <key>CFBundleDisplayName</key>
+    <string>Cue</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.nathanpaterson.cue</string>
+    <key>CFBundleExecutable</key>
+    <string>Cue</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Cue listens to your voice so the script scrolls as you speak. Audio stays on your Mac.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Cue turns your speech into words to keep your place in the script.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Cue keeps your scripts in the Cue Scripts folder in Documents.</string>
+</dict>
+</plist>
