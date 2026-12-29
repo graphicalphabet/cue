@@ -2,22 +2,46 @@
 
 A small, local teleprompter for the Mac. It sits just under the camera notch, scrolls at a set speed or follows your voice, and stays out of screen shares.
 
-Needs macOS 14 or later.
+Needs macOS 14 Sonoma or later, on Apple silicon or Intel.
 
-## Build and install
+## Install
 
-1. Unzip, open Terminal, and run:
+1. Download **Cue-x.x.dmg** from the [Releases page](../../releases/latest).
+2. Open it and drag **Cue** to **Applications**.
+3. Open Cue. macOS will say it can't check Cue for malicious software, because Cue isn't registered with Apple. Click **Done**.
+4. Open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway** next to the note about Cue. Confirm with your password.
 
-   ```
-   cd ~/Downloads/Cue
-   bash build.sh
-   ```
+You only do this once. Cue then opens normally and lives in the menu bar, not the Dock.
 
-2. If Terminal says Swift isn't installed, run `xcode-select --install`, wait for it to finish, then run `bash build.sh` again.
+Prefer Terminal? After step 2, run this instead of steps 3 and 4:
 
-The script builds `Cue.app`, puts it in `~/Applications`, and opens it. Cue lives in the menu bar (a ≡ icon), not the Dock.
+```
+xattr -dr com.apple.quarantine /Applications/Cue.app && open /Applications/Cue.app
+```
 
-**On first run**, macOS asks for access to your Documents folder, where scripts are kept. The first time you use voice mode, it also asks for the microphone and speech recognition. The app is signed for this Mac only, so macOS asks again after each rebuild.
+Cue is open source. Everything it does is in this repo, and it never sends your scripts or voice anywhere.
+
+**On first run**, macOS asks for access to your Documents folder, where scripts are kept. The first time you use voice mode, it also asks for the microphone and speech recognition.
+
+## Build from source
+
+You need Swift, which comes with Apple's free Command Line Tools (`xcode-select --install`). Then:
+
+```
+bash build.sh
+```
+
+This builds Cue for your Mac, installs it in `~/Applications`, and opens it.
+
+## Making a release
+
+1. Update `CFBundleShortVersionString` (for example `1.1`) and `CFBundleVersion` (for example `2`) in `Resources/Info.plist`.
+2. Run `bash release.sh`. It builds Cue for Apple silicon and Intel Macs and makes `build/Cue-<version>.dmg`.
+3. On GitHub, go to **Releases › Draft a new release**, create a tag such as `v1.1`, attach the .dmg, and publish.
+
+## App icon
+
+Put a 1024 × 1024 PNG at `Resources/AppIcon.png`. The build turns it into the app icon. Follow Apple's macOS icon grid: an 824 × 824 rounded square centred on the canvas, with transparent space around it.
 
 ## Scripts
 
